@@ -12,13 +12,14 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-appl
 .w{max-width:640px;margin:0 auto;padding:0 16px}
 .hero{position:relative;background:var(--nav);color:#fff;padding-top:env(safe-area-inset-top,0px)}
 .hero img{display:block;width:100%;height:270px;object-fit:cover;opacity:.92}
-.hero .tx{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 52px;background:linear-gradient(transparent,rgba(8,20,32,.92))}
+.hero .tx{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 52px;background:linear-gradient(transparent,rgba(0,0,0,.95) 68%)}
 .hero h1{margin:0;font-size:30px}.hero p{margin:4px 0 0;opacity:.9;font-size:15px}
 .rt{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:13px}.rt b{background:#c9a24b;color:#1a1300;border-radius:8px 8px 8px 2px;padding:4px 8px;font-size:15px}
 .se{margin:-38px auto 0;max-width:608px;position:relative;background:var(--card);border:1.5px solid var(--bd);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.55)}
 label{display:block;font-weight:600;font-size:13px;color:var(--mu);margin:10px 0 4px}
 input,select,textarea{width:100%;padding:13px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
-.row{display:flex;gap:10px}.row>div{flex:1}
+.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;min-height:50px}input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
 .btn{display:block;width:100%;text-align:center;background:var(--btn);color:var(--onbtn);font:inherit;font-weight:700;text-decoration:none;padding:14px;border:0;border-radius:14px;cursor:pointer}
 .btn.g{background:#1faa59;color:#fff}
 h2{font-size:21px;margin:28px 0 12px}
@@ -33,12 +34,16 @@ h2{font-size:21px;margin:28px 0 12px}
 .cnt{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px}
 .ft div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bd);font-size:15px}.ft div:last-child{border:0}.y{color:#1d8a4a;font-weight:700}.n{color:var(--mu)}
 .am{display:grid;grid-template-columns:1fr 1fr;gap:10px}.am div{background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:12px;font-size:15px}
-.why div{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}.why div:last-child{border:0}.why span{font-size:24px}.why p{margin:0;color:var(--mu);font-size:14px}
+.why>div{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bd)}.why>div:last-child{border:0}.why>div>span{font-size:24px;line-height:1.2}.why p{margin:2px 0 0;color:var(--mu);font-size:14px}
 .sm div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd);gap:12px}.sm div:last-child{border:0;font-weight:800;font-size:18px}.sm span:last-child{text-align:right}
 .msg{color:#c0392b;font-size:14px;min-height:20px;margin:8px 0 0}
 .fin{text-align:center;color:var(--mu);font-size:13px;padding:20px 0}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--bd);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:14px}
 .bar small{color:var(--mu);display:block;font-size:12px}.bar b{font-size:20px}.bar .btn{width:auto;padding:13px 22px;white-space:nowrap}
+.xr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}.xr:last-child{border:0}
+.pl{background:var(--btn);color:var(--onbtn);border:0;border-radius:12px;width:44px;height:44px;font-size:20px;font-weight:800;cursor:pointer;flex:0 0 44px}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1.5px solid var(--bd);background:var(--card);border-radius:14px;margin-bottom:10px;cursor:pointer}.opt.on{border-color:var(--br)}.opt i{width:22px;height:22px;border-radius:50%;border:2px solid var(--mu)}.opt.on i{border:7px solid var(--br)}
+.rcpt{border:2px dashed var(--br);border-radius:18px;padding:16px;margin:14px 0;background:var(--card)}.rh{text-align:center;color:var(--br);font-weight:800;letter-spacing:.14em;font-size:20px}.c{text-align:center;margin-bottom:6px}.dd{padding-top:10px;font-size:15px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -73,11 +78,12 @@ var R=[
 {id:1,n:"Quarto Standard",p:180,m:20,c:"2 camas de solteiro",g:2,im:[I.r1a,I.r1b],d:"Quarto simples e aconchegante, ideal para quem busca conforto e bom preço.",f:[["Banheiro privativo",1],["Chuveiro com água quente",1],["Ar-condicionado",1],["TV",1],["Wi-Fi grátis",1],["Café da manhã incluso",1],["Frigobar",0],["Varanda",0],["Cofre",0]]},
 {id:2,n:"Quarto Casal",p:230,m:26,c:"Cama king",g:2,im:[I.r2a,I.r2b],d:"Quarto amplo com cama king e varanda, perfeito para casais.",f:[["Banheiro privativo",1],["Chuveiro com água quente",1],["Ar-condicionado",1],["TV",1],["Wi-Fi grátis",1],["Café da manhã incluso",1],["Frigobar",1],["Varanda",1],["Cofre",0]]},
 {id:3,n:"Suíte Família",p:350,m:38,c:"Cama king + sofá-cama",g:4,im:[I.r3a,I.r3b],d:"Suíte espaçosa para até 4 pessoas, com espaço extra para as crianças.",f:[["Banheiro privativo",1],["Chuveiro com água quente",1],["Ar-condicionado",1],["TV",1],["Wi-Fi grátis",1],["Café da manhã incluso",1],["Frigobar",1],["Cofre",1],["Varanda",0]]}];
-var S={r:0,ent:"",sai:"",hosp:2,nome:"",obs:""},$=function(i){return document.getElementById(i)};
+var S={r:0,ent:"",sai:"",hosp:2,nome:"",obs:"",ex:{},pay:"Pix",cod:""},$=function(i){return document.getElementById(i)};
+var X=[{id:"cafe",n:"Café da manhã especial",e:"☕",p:20,t:"n"},{id:"est",n:"Estacionamento",e:"🚗",p:15,t:"n"},{id:"late",n:"Saída até 16h (late check-out)",e:"🕓",p:60,t:"u"},{id:"tras",n:"Traslado do aeroporto",e:"🚐",p:80,t:"u"},{id:"rom",n:"Decoração romântica",e:"🌹",p:90,t:"u"}],PG=["Pix","Cartão de crédito","Pagar no hotel"];
 var hoje=new Date().toISOString().slice(0,10),mon=function(v){return "R$ "+v.toLocaleString("pt-BR")};
 function br(d){var p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 function rm(id){for(var i=0;i<R.length;i++)if(R[i].id==id)return R[i]}
-function tot(r){if(!S.ent||!S.sai||S.sai<=S.ent)return null;var n=Math.round((new Date(S.sai)-new Date(S.ent))/864e5);return{n:n,t:n*r.p}}
+function tot(r){if(!S.ent||!S.sai||S.sai<=S.ent)return null;var n=Math.round((new Date(S.sai)-new Date(S.ent))/864e5),b=n*r.p,x=0;X.forEach(function(e){if(S.ex[e.id])x+=e.t=="n"?e.p*n:e.p});return{n:n,b:b,x:x,t:b+x}}
 function sync(){$("h-ent").value=S.ent;$("h-sai").value=S.sai;$("h-hosp").value=S.hosp}
 $("h-ent").min=$("h-sai").min=hoje;
 ["ent","sai","hosp"].forEach(function(k){$("h-"+k).oninput=function(){S[k]=this.value}});
@@ -92,23 +98,32 @@ function vRoom(r){
  var g=$("gal");g.onscroll=function(){$("cnt").textContent=(Math.round(g.scrollLeft/g.clientWidth)+1)+"/"+r.im.length};
  bar('<div><small>a partir de</small><b>'+mon(r.p)+'</b> <small style="display:inline">/noite</small></div><a class="btn" href="#r'+r.id+'">Reservar este quarto</a>')}
 function vRes(r){
- $("tt").textContent="Reservar · "+r.n;
- $("body").innerHTML='<div class="w"><h2 style="margin-top:18px">Seus dados</h2><div class="card cb"><div class="row"><div><label style="margin-top:0">Entrada</label><input id="e" type="date" min="'+hoje+'" value="'+S.ent+'"></div><div><label style="margin-top:0">Saída</label><input id="s" type="date" min="'+hoje+'" value="'+S.sai+'"></div></div><label>Hóspedes (máx. '+r.g+')</label><input id="g" type="number" min="1" max="'+r.g+'" value="'+Math.min(S.hosp,r.g)+'"><label>Seu nome</label><input id="n" autocomplete="name" value="'+S.nome+'"><label>Observações (opcional)</label><textarea id="o" rows="2" placeholder="Ex.: chegada depois das 20h">'+S.obs+'</textarea><div class="msg" id="msg"></div></div><div class="card cb sm" id="sm"></div></div>';
- function up(){S.ent=$("e").value;S.sai=$("s").value;S.hosp=$("g").value;S.nome=$("n").value;S.obs=$("o").value;var t=tot(r);$("sm").innerHTML='<div><span>'+r.n+'</span><span>'+mon(r.p)+'/noite</span></div><div><span>Noites</span><span>'+(t?t.n:"–")+'</span></div><div><span>Total estimado</span><span>'+(t?mon(t.t):"–")+'</span></div>'}
- ["e","s","g","n","o"].forEach(function(i){$(i).oninput=up});up();
- bar('<div><small>Total estimado</small><b id="bt">–</b></div><button class="btn" id="nx">Revisar pedido</button>');
- var ub=function(){var t=tot(r);$("bt").textContent=t?mon(t.t):"–"};ub();["e","s"].forEach(function(i){$(i).addEventListener("input",ub)});
+ S.cod="";$("tt").textContent="Sua reserva";
+ $("body").innerHTML='<div class="w"><div class="card cb sm" style="margin-top:16px"><div><span>'+r.n+'</span><span>'+mon(r.p)+'/noite</span></div></div><h2>Quer turbinar sua estadia?</h2><div class="card cb" id="xs"></div><h2>Seus dados</h2><div class="card cb"><div class="row"><div><label style="margin-top:0">Entrada</label><input id="e" type="date" min="'+hoje+'" value="'+S.ent+'"></div><div><label style="margin-top:0">Saída</label><input id="s" type="date" min="'+hoje+'" value="'+S.sai+'"></div></div><label>Hóspedes (máx. '+r.g+')</label><input id="g" type="number" min="1" max="'+r.g+'" value="'+Math.min(S.hosp,r.g)+'"><label>Seu nome</label><input id="n" autocomplete="name" value="'+S.nome+'"><label>Observações (opcional)</label><textarea id="o" rows="2" placeholder="Ex.: chegada depois das 20h">'+S.obs+'</textarea><div class="msg" id="msg"></div></div><h2>Forma de pagamento</h2><div id="pg"></div><h2>Resumo</h2><div class="card cb sm" id="sm"></div></div>';
+ function rx(){$("xs").innerHTML=X.map(function(e){return '<div class="xr"><div><b>'+e.e+' '+e.n+'</b><div class="mu" style="font-size:13px">+ '+mon(e.p)+(e.t=="n"?" por noite":"")+'</div></div><button class="pl" data-x="'+e.id+'">'+(S.ex[e.id]?"✓":"+")+'</button></div>'}).join("")}
+ function rp(){$("pg").innerHTML=PG.map(function(p){return '<div class="opt'+(S.pay==p?" on":"")+'" data-p="'+p+'"><span>'+p+'</span><i></i></div>'}).join("")}
+ function up(){S.ent=$("e").value;S.sai=$("s").value;S.hosp=$("g").value;S.nome=$("n").value;S.obs=$("o").value;var t=tot(r),h='<div><span>'+r.n+(t?' × '+t.n+(t.n>1?" noites":" noite"):"")+'</span><span>'+(t?mon(t.b):"–")+'</span></div>';
+  if(t)X.forEach(function(e){if(S.ex[e.id])h+='<div><span>'+e.e+' '+e.n+'</span><span>'+mon(e.t=="n"?e.p*t.n:e.p)+'</span></div>'});
+  $("sm").innerHTML=h+'<div><span>Total estimado</span><span>'+(t?mon(t.t):"–")+'</span></div>';$("bt").textContent=t?mon(t.t):"–"}
+ bar('<div><small>Total estimado</small><b id="bt">–</b></div><button class="btn" id="nx">Revisar reserva</button>');
+ rx();rp();up();
+ ["e","s","g","n","o"].forEach(function(i){$(i).oninput=up});
+ $("xs").onclick=function(ev){var b=ev.target.closest("[data-x]");if(b){S.ex[b.getAttribute("data-x")]=!S.ex[b.getAttribute("data-x")];rx();up()}};
+ $("pg").onclick=function(ev){var b=ev.target.closest("[data-p]");if(b){S.pay=b.getAttribute("data-p");rp()}};
  $("nx").onclick=function(){var m=$("msg");up();
   if(!S.ent||!S.sai){m.textContent="Escolha as datas de entrada e saída.";return}
   if(S.sai<=S.ent){m.textContent="A saída precisa ser depois da entrada.";return}
   if(!S.nome.trim()){m.textContent="Informe seu nome.";return}
   S.r=r.id;location.hash="enviar"}}
-function vSend(){var r=rm(S.r),t=tot(r);
- $("tt").textContent="Revisar e enviar";
- $("body").innerHTML='<div class="w"><h2 style="margin-top:18px">Confira seu pedido</h2><div class="card cb sm"><div><span>Quarto</span><span>'+r.n+'</span></div><div><span>Nome</span><span>'+S.nome+'</span></div><div><span>Entrada</span><span>'+br(S.ent)+'</span></div><div><span>Saída</span><span>'+br(S.sai)+'</span></div><div><span>Hóspedes</span><span>'+S.hosp+'</span></div><div><span>Total estimado ('+t.n+' noites)</span><span>'+mon(t.t)+'</span></div></div><p class="mu" style="font-size:14px">Ao enviar, você abre o WhatsApp do hotel com o pedido pronto. A reserva só é confirmada depois da resposta do hotel.</p><button class="btn g" id="wa">Enviar pelo WhatsApp</button><div class="fin">Modelo de demonstração</div></div>';
- bar();
- $("wa").onclick=function(){var x="Olá! Quero solicitar uma reserva no Seu Hotel.\n\nNome: "+S.nome+"\nQuarto: "+r.n+"\nEntrada: "+br(S.ent)+"\nSaída: "+br(S.sai)+" ("+t.n+" noites)\nHóspedes: "+S.hosp+"\nTotal estimado: "+mon(t.t);
-  if(S.obs.trim())x+="\nObservações: "+S.obs.trim();
+function vSend(){var r=rm(S.r),t=tot(r);if(!S.cod)S.cod=Math.random().toString(36).slice(2,6).toUpperCase();
+ var rows='<div><span>'+r.n+' × '+t.n+(t.n>1?" noites":" noite")+'</span><span>'+mon(t.b)+'</span></div>',xt="";
+ X.forEach(function(e){if(S.ex[e.id]){var v=e.t=="n"?e.p*t.n:e.p;rows+='<div><span>'+e.e+' '+e.n+'</span><span>'+mon(v)+'</span></div>';xt+="\n• "+e.n+" ("+mon(v)+")"}});
+ rows+='<div><span>Total estimado</span><span>'+mon(t.t)+'</span></div>';
+ $("tt").textContent="Reserva anotada";bar();
+ $("body").innerHTML='<div class="w"><h2 style="margin-top:18px">✅ Reserva anotada!</h2><p class="mu" style="margin-top:-6px">Confira os dados e envie para o WhatsApp do hotel.</p><div class="rcpt"><div class="rh">RESERVA #'+S.cod+'</div><div class="mu c">Seu Hotel</div><div class="sm">'+rows+'</div><div class="dd"><b>Cliente:</b> '+S.nome+'<br><b>Entrada:</b> '+br(S.ent)+'<br><b>Saída:</b> '+br(S.sai)+'<br><b>Hóspedes:</b> '+S.hosp+'<br><b>Pagamento:</b> '+S.pay+(S.obs.trim()?'<br><b>Observações:</b> '+S.obs.trim():"")+'</div></div><button class="btn g" id="wa">Confirmar reserva no WhatsApp</button><p class="mu" style="font-size:14px">A reserva só é confirmada depois da resposta do hotel, que também envia os dados do pagamento.</p><div class="fin">Modelo de demonstração</div></div>';
+ $("wa").onclick=function(){var x="Olá! Quero confirmar esta reserva no Seu Hotel.\n\n*RESERVA #"+S.cod+"*\nNome: "+S.nome+"\nQuarto: "+r.n+"\nEntrada: "+br(S.ent)+"\nSaída: "+br(S.sai)+" ("+t.n+(t.n>1?" noites":" noite")+")\nHóspedes: "+S.hosp;
+  if(xt)x+="\nExtras:"+xt;
+  x+="\nPagamento: "+S.pay+"\nTotal estimado: "+mon(t.t);if(S.obs.trim())x+="\nObservações: "+S.obs.trim();
   x+="\n\nPode me confirmar a disponibilidade?";location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(x)}}
 function route(){var h=location.hash.slice(1),m=/^([qr])(\d)$/.exec(h);
  if(m&&rm(m[2])){show("in");(m[1]=="q"?vRoom:vRes)(rm(m[2]));return}
